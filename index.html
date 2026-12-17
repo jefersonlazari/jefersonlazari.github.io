@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeferson Lazari | Junior Back-End Developer (C# & .NET)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-alt: #0b0f14;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --accent-green: #3fb950;
+      --accent-purple: #d2a8ff;
+      --accent-orange: #ffa657;
+      --accent-soft: rgba(88, 166, 255, 0.12);
+      --green-soft: rgba(63, 185, 80, 0.12);
+      --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--sans);
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(88, 166, 255, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Dev Top Bar / Code Snippet Header */
+    .ide-window {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .ide-bar {
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .ide-dots {
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .dot-red { background: #ff5f56; }
+    .dot-yellow { background: #ffbd2e; }
+    .dot-green { background: #27c93f; }
+
+    .ide-tab {
+      color: var(--text);
+      background: var(--surface);
+      padding: 0.2rem 0.65rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+    }
+
+    .hero-body {
+      padding: 2rem;
+    }
+
+    .code-banner {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.5rem;
+      overflow-x: auto;
+      color: #c9d1d9;
+    }
+
+    .kw { color: #ff7b72; }
+    .str { color: #a5d6ff; }
+    .cls { color: var(--accent-orange); }
+    .mtd { color: var(--accent-purple); }
+    .cmt { color: #8b949e; font-style: italic; }
+
+    h1 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      font-family: var(--mono);
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-top: 0.5rem;
+      line-height: 1.5;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 0.65rem;
+      font-family: var(--mono);
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      margin-right: 0.45rem;
+      box-shadow: 0 0 8px var(--accent-green);
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1.05rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface-alt);
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0d1117;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: #79c0ff;
+      color: #0d1117;
+      border-color: #79c0ff;
+    }
+
+    .btn-linkedin {
+      border-color: #0a66c2;
+      color: #70b5f9;
+    }
+
+    .btn-linkedin:hover {
+      background: rgba(10, 102, 194, 0.15);
+      border-color: #70b5f9;
+      color: #ffffff;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      font-family: var(--mono);
+      font-size: 1.15rem;
+      margin-bottom: 1.1rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 .hash {
+      color: var(--accent-green);
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover {
+      border-color: #484f58;
+    }
+
+    p {
+      color: #c9d1d9;
+      margin-bottom: 0.85rem;
+      font-size: 0.95rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Certifications Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 1rem;
+    }
+
+    .cert-card h3 {
+      font-size: 0.98rem;
+      margin-bottom: 0.25rem;
+      color: #ffffff;
+    }
+
+    .cert-issuer {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 0.45rem;
+    }
+
+    .cert-meta {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .cert-id {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: #a5d6ff;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      word-break: break-all;
+      display: inline-block;
+      margin-top: 0.35rem;
+    }
+
+    .cert-skills {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--accent-green);
+      font-weight: 600;
+      margin-bottom: 0.55rem;
+      border: 1px solid rgba(63, 185, 80, 0.3);
+    }
+
+    .badge-blue {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(88, 166, 255, 0.3);
+    }
+
+    /* Experience Timeline */
+    .timeline {
+      border-left: 2px solid var(--border);
+      margin-left: 0.5rem;
+      padding-left: 1.5rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.92rem;
+      top: 0.45rem;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--accent);
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .role-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .role-company {
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .role-date {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 0.15rem 0 0.55rem;
+    }
+
+    .role-list {
+      padding-left: 1.15rem;
+      color: #c9d1d9;
+      font-size: 0.9rem;
+    }
+
+    .role-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .itau-career-group {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .sub-role {
+      margin-bottom: 0.85rem;
+    }
+
+    .sub-role:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Skills */
+    .skills-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .skills-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skills-label {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .skill-tag {
+      font-family: var(--mono);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.65rem;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      color: #e6edf3;
+    }
+
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.85rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      margin-top: 3rem;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      .hero-body { padding: 1.25rem; }
+      h1 { font-size: 1.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero / IDE Window -->
+    <div class="ide-window">
+      <div class="ide-bar">
+        <div class="ide-dots">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+        </div>
+        <span class="ide-tab">JuniorDev.cs</span>
+        <span>C# / .NET</span>
+      </div>
+
+      <div class="hero-body">
+        <div class="code-banner">
+          <div><span class="kw">var</span> candidate = <span class="kw">new</span> <span class="cls">Developer</span>(<span class="str">"Jeferson Lazari"</span>);</div>
+          <div>candidate.<span class="mtd">Hire</span>(); <span class="cmt">// Your next great decision.</span></div>
+        </div>
+
+        <h1>Jeferson Lazari</h1>
+        <div class="subtitle">
+          Junior Back-End Developer | C# &amp; .NET | SQL | Git &amp; GitHub | AWS Cloud Practitioner (CLF-C02) | Azure Fundamentals (AZ-900) | Systems Analysis &amp; Development - FATEC
+        </div>
+        <div class="meta">
+          <span class="status-dot"></span>Santos, SP, Brazil
+        </div>
+
+        <div class="links">
+          <a class="btn btn-primary" href="https://github.com/jefersonlazari" target="_blank" rel="noopener noreferrer">&lt;/&gt; GitHub</a>
+          <a class="btn btn-linkedin" href="https://www.linkedin.com/in/jefersonlazari" target="_blank" rel="noopener noreferrer">in LinkedIn</a>
+          <a class="btn" href="mailto:jefersonlazari@hotmail.com">@ jefersonlazari@hotmail.com</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- About -->
+    <section>
+      <h2><span class="hash">#</span> About</h2>
+      <div class="card">
+        <p>
+          After 10 years in the financial sector, building my career at Itaú Unibanco from intern to Branch General Manager and, later, High-Value Corporate Relationship Manager, I decided to transition my career into an area that has always sparked my interest: technology.
+        </p>
+        <p>
+          This career shift is an opportunity to combine my corporate experience, understanding business dynamics, navigating challenges, and working closely with people, with the technical foundation I have been building in software development.
+        </p>
+        <p>
+          I hold a degree in Systems Analysis and Development from FATEC and have been focusing my studies and projects on back-end development, primarily with <strong>C# and .NET</strong>. I have knowledge of <strong>Object-Oriented Programming (OOP), SQL, REST APIs, Git and GitHub</strong>, as well as cloud architecture fundamentals.
+        </p>
+        <p>
+          I also have hands-on experience in IT support and infrastructure within corporate environments, including Active Directory and MDM. I complement my academic background with recent cloud certifications: <strong>AWS Certified Cloud Practitioner (CLF-C02)</strong> and <strong>Microsoft Certified Azure Fundamentals (AZ-900)</strong>.
+        </p>
+        <p>
+          My academic background also includes a bachelor's degree in Business Administration and an MBA in Business Management with an emphasis on Strategic People Management, adding to my multidisciplinary profile. I am fluent in English, honed during an exchange program in Canada, and have intermediate Spanish skills developed during an exchange program in Guatemala.
+        </p>
+        <p>
+          I am currently looking for my first opportunity as a <strong>Junior Back-End Developer focused on C# and .NET</strong>, where I can apply my technical foundation, learn from experienced engineers, and contribute to day-to-day deliveries.
+        </p>
+      </div>
+    </section>
+
+    <!-- Licenses & Certifications -->
+    <section>
+      <h2><span class="hash">#</span> Licenses &amp; Certifications</h2>
+      <div class="grid">
+        <div class="card cert-card">
+          <span class="badge">Issued Dec 2026 &bull; Expires Dec 2029</span>
+          <h3>AWS Certified Cloud Practitioner (CLF-C02)</h3>
+          <div class="cert-issuer">Amazon Web Services (AWS)</div>
+          <div class="cert-id">ID: dbdb3789-2608-493c-985b-4dbf8334357c</div>
+          <div class="cert-skills">Skills: Amazon Web Services, Cloud Governance, Cloud Computing</div>
+        </div>
+
+        <div class="card cert-card">
+          <span class="badge">Issued Nov 2026</span>
+          <h3>Microsoft Certified: Azure Fundamentals (AZ-900)</h3>
+          <div class="cert-issuer">Microsoft</div>
+          <div class="cert-id">ID: 309A39B6269AB96B</div>
+          <div class="cert-skills">Skills: Microsoft Azure, Cloud Governance, Cloud Computing</div>
+        </div>
+
+        <div class="card cert-card">
+          <span class="badge badge-blue">Issued Dec 2026</span>
+          <h3>GitHub Foundations</h3>
+          <div class="cert-issuer">DataCamp</div>
+          <div class="cert-id">ID: 2af1631c608261e64ff425d62c7d0d6c172b241c</div>
+          <div class="cert-skills">Skills: Git, GitHub</div>
+        </div>
+
+        <div class="card cert-card">
+          <span class="badge badge-blue">Issued Oct 2025</span>
+          <h3>C# Programming</h3>
+          <div class="cert-issuer">SENAI - Serviço Nacional de Aprendizagem Industrial</div>
+          <div class="cert-meta">60-hour continuing education course</div>
+          <div class="cert-skills">Skills: C#, .NET Framework, ASP.NET, OOP, Back-End Web Development</div>
+        </div>
+
+        <div class="card cert-card">
+          <span class="badge badge-blue">Issued Sep 2025</span>
+          <h3>Cyber Threat Management</h3>
+          <div class="cert-issuer">Cisco Networking Academy</div>
+          <div class="cert-skills">Skills: Risk Assessment, Disaster Recovery, IT Risk Management, Incident Response</div>
+        </div>
+
+        <div class="card cert-card">
+          <span class="badge badge-blue">Issued Jan 2024</span>
+          <h3>C: Understanding the Language of Languages</h3>
+          <div class="cert-issuer">Alura</div>
+          <div class="cert-id">ID: d0de3660-5880-42e3-b6f2-f24c2130ecba</div>
+          <div class="cert-skills">Skills: C (Programming Language), Algorithms</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section>
+      <h2><span class="hash">#</span> Experience</h2>
+      <div class="card">
+        <div class="timeline">
+          <!-- Control Quality / CIS -->
+          <div class="timeline-item">
+            <div class="role-title">IT Support &amp; Infrastructure Intern</div>
+            <div class="role-company">Control Quality (CIS Commodity Inspection Services) &bull; Internship</div>
+            <div class="role-date">Jun 2024 – Oct 2024 (5 mos) &bull; Santos, São Paulo, Brazil &bull; On-site</div>
+            <ul class="role-list">
+              <li>Administered Active Directory user accounts and access policies, configuring mobile devices via MDM to ensure corporate security and compliance.</li>
+              <li>Monitored network health, diagnosed connectivity issues, and implemented automated backup routines.</li>
+              <li>Provided end-user technical support across hardware, software, and network environments.</li>
+              <li>Created and maintained technical documentation and IT procedures while managing hardware inventory and vendor SLAs.</li>
+            </ul>
+          </div>
+
+          <!-- Itaú Unibanco -->
+          <div class="timeline-item">
+            <div class="role-title">Itaú Unibanco</div>
+            <div class="role-date">Jan 2014 – Dec 2023 (10 yrs)</div>
+
+            <div class="sub-role">
+              <div class="role-company">High-Value Corporate Relationship Manager (SME Business)</div>
+              <div class="role-date">May 2022 – Dec 2023 (1 yr 8 mos)</div>
+              <ul class="role-list">
+                <li>Managed and expanded a portfolio of high-value SME corporate clients, building long-term consultative relationships.</li>
+                <li>Analyzed and structured credit operations, negotiating contract terms and conditions aligned with risk policies.</li>
+                <li>Developed and executed client acquisition and retention strategies through business visits and participation in credit committees.</li>
+                <li>Collaborated with cross-functional bank departments to deliver integrated financial solutions while monitoring economic and market trends.</li>
+              </ul>
+            </div>
+
+            <div class="sub-role">
+              <div class="role-company">Branch General Manager</div>
+              <div class="role-date">Oct 2019 – Apr 2022 (2 yrs 7 mos)</div>
+              <ul class="role-list">
+                <li>Led overall branch operations and coordinated multidisciplinary teams to exceed commercial and customer satisfaction targets.</li>
+                <li>Managed branch budget, resource allocation, and key performance indicators (KPIs) while ensuring strict compliance with internal policies and audit standards.</li>
+                <li>Developed and executed client acquisition and retention strategies, conducting business visits and participating in credit and risk committees.</li>
+                <li>Identified and mitigated operational risks across banking and administrative workflows.</li>
+              </ul>
+            </div>
+
+            <div class="itau-career-group">
+              <div class="sub-role">
+                <div class="role-company">Individual &amp; Business Relationship Manager</div>
+                <div class="role-date">Nov 2018 – Sep 2019 (11 mos)</div>
+                <p>Integrated management of individual and business client portfolios, focusing on credit analysis and client relationship management.</p>
+              </div>
+              <div class="sub-role">
+                <div class="role-company">Small Business Relationship Manager</div>
+                <div class="role-date">Aug 2017 – Oct 2018 (1 yr 3 mos)</div>
+                <p>Client service and expansion of small business accounts, preparation of commercial proposals, and monitoring of portfolio performance indicators.</p>
+              </div>
+              <div class="sub-role">
+                <div class="role-company">Assistant Relationship Manager</div>
+                <div class="role-date">May 2016 – Jul 2017 (1 yr 3 mos)</div>
+              </div>
+              <div class="sub-role">
+                <div class="role-company">Banking Associate</div>
+                <div class="role-date">Oct 2014 – Apr 2016 (1 yr 7 mos)</div>
+              </div>
+              <div class="sub-role">
+                <div class="role-company">Banking Intern</div>
+                <div class="role-date">Jan 2014 – Sep 2014 (9 mos)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section>
+      <h2><span class="hash">#</span> Education</h2>
+      <div class="card">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="role-title">Systems Analysis and Development</div>
+            <div class="role-company">Fatec Baixada Santista Rubens Lara</div>
+            <div class="role-date">2023 – 2026</div>
+          </div>
+          <div class="timeline-item">
+            <div class="role-title">Master of Business Administration - MBA, Business Management with emphasis on People Management</div>
+            <div class="role-company">FGV - Fundação Getulio Vargas</div>
+            <div class="role-date">2017 – 2019</div>
+          </div>
+          <div class="timeline-item">
+            <div class="role-title">Bachelor of Business Administration, Business Administration and Management</div>
+            <div class="role-company">Faculdade de Educação, Ciências e Letras Don Domênico - FECLE</div>
+            <div class="role-date">2013 – 2016</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section>
+      <h2><span class="hash">#</span> Skills</h2>
+      <div class="card">
+        <div class="skills-group">
+          <div class="skills-label">Back-End &amp; Programming</div>
+          <div class="skills">
+            <span class="skill-tag">C#</span>
+            <span class="skill-tag">.NET Framework</span>
+            <span class="skill-tag">ASP.NET</span>
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">REST APIs</span>
+            <span class="skill-tag">Object-Oriented Programming (OOP)</span>
+            <span class="skill-tag">Back-End Web Development</span>
+            <span class="skill-tag">Software Development</span>
+            <span class="skill-tag">C</span>
+            <span class="skill-tag">Algorithms</span>
+          </div>
+        </div>
+
+        <div class="skills-group">
+          <div class="skills-label">Cloud &amp; DevOps</div>
+          <div class="skills">
+            <span class="skill-tag">Git</span>
+            <span class="skill-tag">GitHub</span>
+            <span class="skill-tag">Amazon Web Services (AWS)</span>
+            <span class="skill-tag">Microsoft Azure</span>
+            <span class="skill-tag">Cloud Computing</span>
+            <span class="skill-tag">Cloud Governance</span>
+          </div>
+        </div>
+
+        <div class="skills-group">
+          <div class="skills-label">Infrastructure &amp; Security</div>
+          <div class="skills">
+            <span class="skill-tag">Active Directory</span>
+            <span class="skill-tag">Technical Support</span>
+            <span class="skill-tag">IT Infrastructure Management</span>
+            <span class="skill-tag">Network Administration</span>
+            <span class="skill-tag">Information Security</span>
+            <span class="skill-tag">IT Risk Management</span>
+            <span class="skill-tag">Risk Assessment</span>
+            <span class="skill-tag">Incident Response</span>
+            <span class="skill-tag">Disaster Recovery</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Languages & Courses -->
+    <section>
+      <h2><span class="hash">#</span> Languages &amp; International Exchange</h2>
+      <div class="lang-grid">
+        <div class="card">
+          <h3>Portuguese</h3>
+          <p class="cert-meta">Native or bilingual proficiency</p>
+        </div>
+        <div class="card">
+          <h3>English</h3>
+          <p class="cert-meta">Fluent &bull; EF SET English Certificate</p>
+          <p style="font-size: 0.82rem; color: var(--muted);">General English Program — Vancouver, Canada</p>
+        </div>
+        <div class="card">
+          <h3>Spanish</h3>
+          <p class="cert-meta">Intermediate</p>
+          <p style="font-size: 0.82rem; color: var(--muted);">Kamalbe Spanish School — Quetzaltenango, Guatemala</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2026 Jeferson Lazari &bull; Built with HTML &amp; CSS &bull; Hosted on GitHub Pages
+    </footer>
+  </div>
+</body>
+</html>
